@@ -1,0 +1,5 @@
+/* Author credit under the stage: small and muted, out of the way of the camera */
+.credit { padding: 0 20px 12px; text-align: center; font-size: 12px; color: var(--mute); }
+.credit a { color: inherit; text-underline-offset: 3px; }
+.credit a:hover { color: var(--fg); }
+@media (max-width: 640px) { .credit { padding: 0 12px 12px; font-size: 11px; } }

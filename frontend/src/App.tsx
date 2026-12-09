@@ -4,6 +4,7 @@ import { api } from "./api/client";
 import { AccountDialog } from "./components/AccountDialog";
 import { ResetDialog } from "./components/ResetDialog";
 import { Countdown } from "./components/Countdown";
+import { Footer } from "./components/Footer";
 import { GestureBar } from "./components/GestureBar";
 import { Header } from "./components/Header";
 import { Hud } from "./components/Hud";
@@ -245,6 +246,7 @@ export function App() {
         )}
         <PowerBar engine={engine} mode={(roomMode as PvpMode | undefined) ?? mode} />
       </main>
+      <Footer />
 
       {finished && (
         <ResultDialog
