@@ -1,5 +1,7 @@
 # Ambatukam Game
 
+**Play it at https://ambatukam.bahao.site** · made by [Nguyễn Bá Hảo (bahao)](https://bahao.site) · [the making-of (Vietnamese)](https://bahao.site/blog/ambatukam-dem-stroke-bang-webcam)
+
 A webcam meme game: make a fist as if you're gripping a rod and stroke up and down as fast as you can.
 Hand tracking runs entirely in your browser, and your video never leaves your device.
 

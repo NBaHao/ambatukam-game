@@ -26,7 +26,7 @@ frontend/                React 19 + TypeScript + Vite
   src/lib/               storage (localStorage), scoring, share (ảnh kết quả), turnstile, route (/c/<code>, /u/<name>)
   src/assets/audio/      Mẫu âm thanh đã cắt sẵn (giọng meme, đếm ngược, nhạc Top 10)
   src/styles/global.css  Token màu, nút, layout chung
-  public/                favicon, icon, og.png, site.webmanifest (copy nguyên vào dist)
+  public/                favicon, icon, og.png, site.webmanifest, robots.txt, sitemap.xml (copy nguyên vào dist)
   brand/, scripts/       Nguồn og.svg, og-invite.svg, dựng icon (`npm run brand`), cắt âm thanh (`npm run sound`, `npm run sound:countdown`)
 backend/                 FastAPI trên Cloudflare Python Workers (quản lý bằng uv + pywrangler)
   src/entry.py           WorkerEntrypoint → ASGI; /api/rooms/{code}/ws → PvpRoom, /api/lobby/ws → Lobby;
@@ -112,9 +112,13 @@ Chrome headless không có WebGL thì MediaPipe lỗi (`activeTexture`); chạy 
   (state, progress, result, media, signal, pong, error; close codes 4000/4001). Room code format: `ROOM_CODE_*` in `rules.py`
   ↔ the `/c/` pattern in `frontend/src/lib/route.ts`. `PVP_START_DELAY_MS` must stay longer than the client
   countdown (`COUNTDOWN_LEAD_MS` in `GameEngine.ts`).
-- Invite link previews: the `<title>`, description, canonical and `og:*` tags in `frontend/index.html` ↔ what
+- Invite link previews: the `<title>`, description, canonical, `og:*` and `twitter:*` tags in `frontend/index.html` ↔ what
   `services/invite_preview.py` rewrites for `/c/<code>` (`tests/test_invite_preview.py` reads index.html);
   `?lang=vi` from `inviteUrl` in `lib/route.ts` picks the Vietnamese preview.
+- Search and author credit: the pre-render block inside `#root`, the JSON-LD and the `author` tags in
+  `frontend/index.html` ↔ the in-app credit in `components/Footer.tsx`. The author is the Person
+  `https://bahao.site/#person` (same `@id` as on bahao.site). New public paths that are not pages (like `/c/`, `/u/`)
+  go in `Disallow` of `public/robots.txt`; new indexable pages go in `public/sitemap.xml`.
 - Lobby socket messages: `frontend/src/friends/protocol.ts` ↔ `backend/src/app/services/lobby.py` / `src/lobby_room.py`
   (the `{"t":"hb"}` keep-alive is answered by the runtime: change both ends together).
 - Durable Objects `PvpRoom`, `Lobby`: renaming or removing the class needs a new entry in `migrations` of `wrangler.jsonc`

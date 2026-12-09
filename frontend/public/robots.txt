@@ -1,0 +1,25 @@
+# https://ambatukam.bahao.site
+# A real file in frontend/public: the Worker serves it before its single-page-app fallback.
+# Challenge links (/c/<code>), profiles (/u/<name>), password resets and the API are not pages to index.
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /c/
+Disallow: /u/
+Disallow: /reset/
+
+# Link-preview bots build the preview of a challenge link from /c/<code>
+# (backend/src/app/services/invite_preview.py), so they may read it. That page answers noindex.
+User-agent: Twitterbot
+User-agent: facebookexternalhit
+User-agent: Discordbot
+User-agent: TelegramBot
+User-agent: Slackbot-LinkExpanding
+User-agent: LinkedInBot
+User-agent: WhatsApp
+Allow: /
+Disallow: /api/
+Disallow: /u/
+Disallow: /reset/
+
+Sitemap: https://ambatukam.bahao.site/sitemap.xml
