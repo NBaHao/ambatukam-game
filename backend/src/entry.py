@@ -69,4 +69,5 @@ class Default(WorkerEntrypoint):
         headers = Headers.new()
         headers.set("content-type", "text/html; charset=utf-8")
         headers.set("cache-control", "no-cache")  # the host's name changes with the room
+        headers.set("x-robots-tag", "noindex")  # a room for one match, not a page for search results
         return Response.new(html, status=200, headers=headers)
