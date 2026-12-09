@@ -55,7 +55,7 @@ def preview_for(room: dict[str, Any] | None, lang: str | None) -> Preview:
 
 
 def render(page: str, preview: Preview, *, url: str, image: str) -> str:
-    """index.html with the title, description, canonical URL and Open Graph tags of an invite."""
+    """index.html with the title, description, canonical URL, Open Graph and X (Twitter) tags of an invite."""
     out = _tag(page, r"<title>", r"</title>", preview.title)
     out = _attr(out, 'name="description"', preview.description)
     out = _attr(out, 'rel="canonical"', url, attr="href")
@@ -69,6 +69,13 @@ def render(page: str, preview: Preview, *, url: str, image: str) -> str:
         ("og:locale:alternate", preview.locale_alt),
     ):
         out = _attr(out, f'property="{prop}"', value)
+    for name, value in (
+        ("twitter:title", preview.title),
+        ("twitter:description", preview.description),
+        ("twitter:image", image),
+        ("twitter:image:alt", preview.image_alt),
+    ):
+        out = _attr(out, f'name="{name}"', value)
     if preview.locale == "vi_VN":
         out = out.replace('<html lang="en">', '<html lang="vi">', 1)
     return out

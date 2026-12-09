@@ -43,9 +43,14 @@ def test_every_preview_tag_is_replaced() -> None:
     assert meta(page, 'property="og:image"') == IMAGE
     assert meta(page, 'property="og:image:alt"') != meta(INDEX, 'property="og:image:alt"')
     assert meta(page, 'property="og:locale"') == "en_US"
+    assert meta(page, 'name="twitter:title"') == title
+    assert meta(page, 'name="twitter:description"') == meta(page, 'property="og:description"')
+    assert meta(page, 'name="twitter:image"') == IMAGE
+    assert meta(page, 'name="twitter:image:alt"') == meta(page, 'property="og:image:alt"')
     # The rest of the page (the app itself) is untouched
     assert page.count("<meta") == INDEX.count("<meta")
-    assert '<div id="root"></div>' in page
+    assert page.count('type="application/ld+json"') == 1
+    assert '<div id="root">' in page
 
 
 def test_vietnamese_invite() -> None:

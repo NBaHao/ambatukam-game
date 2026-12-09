@@ -6,6 +6,8 @@
     <title>Ambatukam Game</title>
     <meta name="description" content="Webcam meme game: make a fist, stroke as fast as you can in front of the camera, measure strokes per second and climb the leaderboard. Play right in your browser." />
     <link rel="canonical" href="https://ambatukam.bahao.site/" />
+    <meta name="author" content="Nguyễn Bá Hảo" />
+    <link rel="author" href="https://bahao.site/" />
 
     <!-- Icon: ảnh tạo từ public/favicon.svg bằng `npm run brand` -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -14,22 +16,119 @@
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#0b0b0b" />
 
-    <!-- Preview khi chia sẻ link (Facebook, Messenger, Zalo, X, Discord…). Ảnh og.png tạo từ brand/og.svg -->
+    <!-- Preview khi chia sẻ link (Facebook, Messenger, Zalo, X, Discord…). Ảnh og.png tạo từ brand/og.svg.
+         /c/<code> rewrites these per invite: keep backend/src/app/services/invite_preview.py in step -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ambatukam" />
     <meta property="og:url" content="https://ambatukam.bahao.site/" />
     <meta property="og:title" content="Ambatukam Challenge" />
     <meta property="og:description" content="How many strokes per second can you hit? Play in your browser with a webcam." />
     <meta property="og:image" content="https://ambatukam.bahao.site/og.png" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Ambatukam Challenge: the rod, hand landmark dots and a 42-stroke counter" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="vi_VN" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ambatukam Challenge" />
+    <meta name="twitter:description" content="How many strokes per second can you hit? Play in your browser with a webcam." />
+    <meta name="twitter:image" content="https://ambatukam.bahao.site/og.png" />
+    <meta name="twitter:image:alt" content="Ambatukam Challenge: the rod, hand landmark dots and a 42-stroke counter" />
+
+    <!-- Structured data for search engines; the author is the same Person as on bahao.site -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": ["VideoGame", "WebApplication"],
+        "@id": "https://ambatukam.bahao.site/#game",
+        "name": "Ambatukam",
+        "alternateName": "Ambatukam Challenge",
+        "url": "https://ambatukam.bahao.site/",
+        "description": "Webcam meme game: make a fist, stroke as fast as you can in front of the camera, measure strokes per second and climb the leaderboard. Hand tracking (MediaPipe) runs in your browser and your video never leaves your device.",
+        "image": "https://ambatukam.bahao.site/og.png",
+        "inLanguage": "en",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web browser",
+        "browserRequirements": "Requires JavaScript, WebAssembly and a webcam",
+        "gamePlatform": "Web browser",
+        "playMode": ["SinglePlayer", "MultiPlayer"],
+        "genre": "Meme game",
+        "contentRating": "16+",
+        "typicalAgeRange": "16-",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "@id": "https://bahao.site/#person", "name": "Nguyễn Bá Hảo", "url": "https://bahao.site/" },
+        "creator": { "@type": "Person", "@id": "https://bahao.site/#person", "name": "Nguyễn Bá Hảo", "url": "https://bahao.site/" },
+        "subjectOf": [
+          { "@type": "WebPage", "url": "https://bahao.site/projects/ambatukam" },
+          {
+            "@type": "BlogPosting",
+            "url": "https://bahao.site/blog/ambatukam-dem-stroke-bang-webcam",
+            "inLanguage": "vi",
+            "author": { "@id": "https://bahao.site/#person" }
+          }
+        ],
+        "isBasedOn": {
+          "@type": "SoftwareSourceCode",
+          "codeRepository": "https://github.com/NBaHao/ambatukam-game",
+          "programmingLanguage": ["TypeScript", "Python"],
+          "license": "https://opensource.org/licenses/MIT",
+          "author": { "@id": "https://bahao.site/#person" }
+        }
+      }
+    </script>
+
+    <!-- The pre-render block below: shown only until the app mounts. It fades in late, so a normal load
+         never shows it; a slow load or no JavaScript gets a plain page instead of a blank one -->
+    <style>
+      html { background: #0b0b0b; }
+      body { margin: 0; }
+      .prerender * { box-sizing: border-box; }
+      .prerender { min-height: 100vh; display: flex; flex-direction: column; color: #f2f2f2;
+        font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .prerender .pre-top { padding: 16px 20px; max-width: 960px; width: 100%; margin: 0 auto;
+        font-weight: 800; letter-spacing: .12em; font-size: 15px; }
+      .prerender .pre-top::before { content: ""; display: inline-block; width: 10px; height: 10px;
+        background: #ff3b3b; margin-right: 10px; }
+      .prerender .pre-body { flex: 1; max-width: 560px; margin: 0 auto; padding: 24px 20px; text-align: center;
+        animation: pre-in .3s ease-out 1s both; }
+      .prerender h1 { margin: 0 0 12px; font-size: 34px; font-weight: 800; letter-spacing: -.01em; }
+      .prerender h2 { margin: 24px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+      .prerender p { margin: 0 0 10px; color: #8b8b8b; }
+      .prerender a { color: inherit; text-underline-offset: 3px; }
+      .prerender a:hover { color: #f2f2f2; }
+      .prerender .pre-credit { margin-top: 24px; font-size: 12px; }
+      @keyframes pre-in { from { opacity: 0; } to { opacity: 1; } }
+      @media (max-width: 640px) { .prerender h1 { font-size: 22px; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Pre-render for crawlers and visitors without JavaScript; React replaces it on mount (main.tsx) -->
+      <div class="prerender">
+        <div class="pre-top">AMBATUKAM</div>
+        <main class="pre-body">
+          <h1>Ambatukam Challenge</h1>
+          <p>
+            A webcam meme game: make a fist as if you're gripping a rod and stroke up and down as fast as you can.
+            The game counts your strokes per second and puts you on the leaderboard. Play Single, Double, Random
+            or 1v1 PvP with a challenge link, right in your browser.
+          </p>
+          <h2>How it works</h2>
+          <p>
+            Hand tracking runs entirely in your browser with MediaPipe: the game only sees the landmarks of your
+            hands and draws a virtual rod. Your video never leaves your device. Meme game, 16+, nothing explicit.
+          </p>
+          <noscript><p>Turn on JavaScript and allow the camera to play.</p></noscript>
+          <p class="pre-credit">
+            Made by <a href="https://bahao.site/" rel="author">Nguyễn Bá Hảo (bahao)</a> ·
+            <a href="https://bahao.site/blog/ambatukam-dem-stroke-bang-webcam" hreflang="vi">The making-of (Vietnamese)</a> ·
+            <a href="https://github.com/NBaHao/ambatukam-game">Source on GitHub</a>
+          </p>
+        </main>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
